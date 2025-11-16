@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile - HAPPY DEAL</title>
+
+  <link rel="shortcut icon" href="./assets/images/logo/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="./assets/css/style-prefix.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    .profile-container {
+      max-width: 1200px;
+      margin: 50px auto;
+      padding: 20px;
+    }
+
+    .profile-header {
+      background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+      color: white;
+      padding: 40px;
+      border-radius: 15px;
+      text-align: center;
+      margin-bottom: 30px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .profile-avatar {
+      width: 120px;
+      height: 120px;
+      background: white;
+      border-radius: 50%;
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 60px;
+      color: #ff6b6b;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .profile-name {
+      font-size: 32px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .profile-email {
+      font-size: 16px;
+      opacity: 0.9;
+    }
+
+    .profile-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      margin-bottom: 30px;
+    }
+
+    .profile-card {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+
+    .profile-card h3 {
+      color: #333;
+      margin-bottom: 20px;
+      font-size: 20px;
+      border-bottom: 2px solid #ff6b6b;
+      padding-bottom: 10px;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 15px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .info-row:last-child {
+      border-bottom: none;
+    }
+
+    .info-label {
+      color: #666;
+      font-weight: 500;
+    }
+
+    .info-value {
+      color: #333;
+      font-weight: 600;
+    }
+
+    .order-item {
+      background: #f8f9fa;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      border-left: 4px solid #ff6b6b;
+    }
+
+    .order-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .order-number {
+      font-weight: bold;
+      color: #333;
+    }
+
+    .order-status {
+      background: #28a745;
+      color: white;
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 12px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+      color: white;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+      transition: transform 0.2s;
+      display: inline-block;
+      text-decoration: none;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(255,107,107,0.3);
+    }
+
+    .btn-secondary {
+      background: white;
+      color: #ff6b6b;
+      border: 2px solid #ff6b6b;
+      padding: 12px 30px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+      transition: all 0.2s;
+      display: inline-block;
+      text-decoration: none;
+      margin-left: 10px;
+    }
+
+    .btn-secondary:hover {
+      background: #ff6b6b;
+      color: white;
+    }
+
+    .action-buttons {
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    .login-prompt {
+      text-align: center;
+      padding: 100px 20px;
+    }
+
+    .login-prompt h2 {
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .profile-content {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="overlay" data-overlay></div>
+
+  <!-- Header -->
+  <header>
+    <div class="header-main" style="padding: 20px 0;">
+      <div class="container" style="display: flex; align-items: center; justify-content: space-between;">
+        <a href="index.html" class="header-logo">
+          <img src="./assets/images/logo/logo.svg" alt="HAPPY DEAL logo" width="200" height="45">
+        </a>
+        <a href="index.html" class="btn-primary" style="padding: 10px 25px;">Back to Home</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <div class="profile-container">
+      
+      <!-- Not Logged In State -->
+      <div id="notLoggedIn" class="login-prompt" style="display: none;">
+        <ion-icon name="person-circle-outline" style="font-size: 100px; color: #ff6b6b;"></ion-icon>
+        <h2>Please Login to View Your Profile</h2>
+        <p style="color: #666; margin-bottom: 30px;">You need to be logged in to access this page.</p>
+        <a href="index.html" class="btn-primary">Go to Home & Login</a>
+      </div>
+
+      <!-- Logged In State -->
+      <div id="loggedIn" style="display: none;">
+        
+        <!-- Profile Header -->
+        <div class="profile-header">
+          <div class="profile-avatar">
+            <ion-icon name="person"></ion-icon>
+          </div>
+          <div class="profile-name" id="profileName">Loading...</div>
+          <div class="profile-email" id="profileEmail">Loading...</div>
+        </div>
+
+        <!-- Profile Content -->
+        <div class="profile-content">
+          
+          <!-- Personal Information -->
+          <div class="profile-card">
+            <h3><ion-icon name="person-outline"></ion-icon> Personal Information</h3>
+            <div class="info-row">
+              <span class="info-label">Full Name:</span>
+              <span class="info-value" id="infoName">-</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Email:</span>
+              <span class="info-value" id="infoEmail">-</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Member Since:</span>
+              <span class="info-value" id="memberSince">-</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Account Status:</span>
+              <span class="info-value" style="color: #28a745;">Active</span>
+            </div>
+          </div>
+
+          <!-- Account Statistics -->
+          <div class="profile-card">
+            <h3><ion-icon name="stats-chart-outline"></ion-icon> Account Statistics</h3>
+            <div class="info-row">
+              <span class="info-label">Total Orders:</span>
+              <span class="info-value">3</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Wishlist Items:</span>
+              <span class="info-value">0</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Cart Items:</span>
+              <span class="info-value">0</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Total Spent:</span>
+              <span class="info-value">₹12,450.00</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Recent Orders -->
+        <div class="profile-card">
+          <h3><ion-icon name="bag-handle-outline"></ion-icon> Recent Orders</h3>
+          
+          <div class="order-item">
+            <div class="order-header">
+              <span class="order-number">Order #HD-2025-001</span>
+              <span class="order-status">Delivered</span>
+            </div>
+            <div style="color: #666; font-size: 14px;">
+              <div>Date: November 10, 2025</div>
+              <div>Items: Relaxed Short Sleeve T-Shirt, Sports Shoes</div>
+              <div style="font-weight: bold; color: #333; margin-top: 5px;">Total: ₹4,500.00</div>
+            </div>
+          </div>
+
+          <div class="order-item">
+            <div class="order-header">
+              <span class="order-number">Order #HD-2025-002</span>
+              <span class="order-status" style="background: #ffc107;">Processing</span>
+            </div>
+            <div style="color: #666; font-size: 14px;">
+              <div>Date: November 12, 2025</div>
+              <div>Items: Casual Men's Brown Shoes</div>
+              <div style="font-weight: bold; color: #333; margin-top: 5px;">Total: ₹4,150.00</div>
+            </div>
+          </div>
+
+          <div class="order-item">
+            <div class="order-header">
+              <span class="order-number">Order #HD-2025-003</span>
+              <span class="order-status">Delivered</span>
+            </div>
+            <div style="color: #666; font-size: 14px;">
+              <div>Date: November 5, 2025</div>
+              <div>Items: Pocket Watch, Silver Necklace</div>
+              <div style="font-weight: bold; color: #333; margin-top: 5px;">Total: ₹3,800.00</div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+          <button id="editProfileBtn" class="btn-primary">Edit Profile</button>
+          <a href="index.html" class="btn-secondary">Continue Shopping</a>
+          <button id="logoutProfileBtn" class="btn-secondary">Logout</button>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer style="background: #f8f9fa; padding: 30px 0; margin-top: 50px; text-align: center; color: #666;">
+    <p>Copyright &copy; <a href="index.html" style="color: #ff6b6b; text-decoration: none;">HAPPY DEAL</a> all rights reserved. | Made by AJAY KUMAR - Kolkata, India</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+  <script>
+    // Check if user is logged in
+    const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+
+    if (currentUser) {
+      // Show logged in state
+      document.getElementById('notLoggedIn').style.display = 'none';
+      document.getElementById('loggedIn').style.display = 'block';
+
+      // Populate user info
+      document.getElementById('profileName').textContent = currentUser.name;
+      document.getElementById('profileEmail').textContent = currentUser.email;
+      document.getElementById('infoName').textContent = currentUser.name;
+      document.getElementById('infoEmail').textContent = currentUser.email;
+      
+      // Set member since date
+      const joinDate = currentUser.joinDate || 'November 2025';
+      document.getElementById('memberSince').textContent = joinDate;
+    } else {
+      // Show not logged in state
+      document.getElementById('notLoggedIn').style.display = 'block';
+      document.getElementById('loggedIn').style.display = 'none';
+    }
+
+    // Edit Profile Button
+    document.getElementById('editProfileBtn')?.addEventListener('click', function() {
+      alert('Edit profile feature coming soon!');
+    });
+
+    // Logout Button
+    document.getElementById('logoutProfileBtn')?.addEventListener('click', function() {
+      if (confirm('Are you sure you want to logout?')) {
+        localStorage.removeItem('currentUser');
+        alert('Logged out successfully!');
+        window.location.href = 'index.html';
+      }
+    });
+  </script>
+
+</body>
+
+</html>
